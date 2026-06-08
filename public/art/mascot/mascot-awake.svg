@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" width="260" height="300" role="img" aria-label="Sourdough starter mascot, awake">
+  <!-- SOURDOUGH MASCOT · state: AWAKE (default ambient) -->
+  <!-- LOCKED 7-HEX PALETTE: outline #430D01 · glass #E9F0EA/#DCE6DD · dough #ECDFC0/#D8C49A/#F6EDD6 · band #E0A43B/#F4C75A · blush #FFB6AF -->
+  <defs>
+    <clipPath id="insideA">
+      <path d="M74,122 V138 Q74,146 66,154 Q58,160 58,180 V252 Q58,278 84,278 H176 Q202,278 202,252 V180 Q202,160 194,154 Q186,146 186,138 V122 Z"/>
+    </clipPath>
+    <linearGradient id="glassA" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#E9F0EA"/><stop offset="1" stop-color="#DCE6DD"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="130" cy="284" rx="74" ry="10" fill="#430D01" opacity="0.08"/>
+
+  <!-- GLASS BODY -->
+  <path d="M74,118 V138 Q74,146 66,154 Q58,160 58,180 V252 Q58,280 84,280 H176 Q202,280 202,252 V180 Q202,160 194,154 Q186,146 186,138 V118 Z"
+        fill="url(#glassA)" stroke="#430D01" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <!-- DOUGH inside -->
+  <g clip-path="url(#insideA)">
+    <rect x="52" y="120" width="156" height="172" fill="#ECDFC0"/>
+    <path d="M158,120 C150,170 156,230 156,292 H210 V120 Z" fill="#D8C49A"/>
+    <circle cx="92"  cy="200" r="6.5" fill="#F6EDD6"/>
+    <circle cx="118" cy="188" r="4.5" fill="#F6EDD6"/>
+    <circle cx="148" cy="204" r="5.5" fill="#E2CFA4"/>
+    <circle cx="104" cy="228" r="4"   fill="#E2CFA4"/>
+    <circle cx="138" cy="234" r="5"   fill="#F6EDD6"/>
+    <circle cx="176" cy="218" r="3.5" fill="#E2CFA4"/>
+  </g>
+
+  <!-- threaded screw-rim -->
+  <path d="M78,127 H182" stroke="#CBDBCC" stroke-width="4" stroke-linecap="round" opacity="0.95"/>
+  <path d="M80,134 H180" stroke="#C2D3C3" stroke-width="3.4" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- jar mouth back rim -->
+  <ellipse cx="130" cy="118" rx="56" ry="9.5" fill="#D7E2D8" stroke="#430D01" stroke-width="3.4"/>
+
+  <!-- RISING DOUGH DOME -->
+  <path d="M76,118 Q78,64 130,60 Q182,64 184,118
+           Q174,126 150,120 Q160,110 150,104 Q146,114 130,114 Q114,114 110,104
+           Q100,110 110,120 Q86,126 76,118 Z" fill="#ECDFC0"/>
+  <path d="M130,60 Q182,64 184,118 Q170,124 150,120 Q160,110 150,104 Q146,114 130,114 Z" fill="#D8C49A"/>
+
+  <!-- frothy bubble cap -->
+  <circle cx="112" cy="80" r="5.5" fill="#F6EDD6"/>
+  <circle cx="150" cy="78" r="5"   fill="#F6EDD6"/>
+  <circle cx="130" cy="68" r="5.5" fill="#FFF8E8"/>
+  <circle cx="121" cy="61" r="3.4" fill="#FFF8E8"/>
+  <circle cx="141" cy="61" r="3"   fill="#F6EDD6"/>
+
+  <!-- soft dough crease where dome meets rim (light, not a second mouth) -->
+  <path d="M88,117 Q130,125 172,117" fill="none" stroke="#C9B083" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- BLUSH -->
+  <ellipse cx="104" cy="104" rx="7.2" ry="5.4" fill="#FFB6AF" opacity="0.72"/>
+  <ellipse cx="156" cy="104" rx="7.2" ry="5.4" fill="#FFB6AF" opacity="0.72"/>
+
+  <!-- SIGNATURE CHUNKY ROUND GLASSES -->
+  <path d="M105.6,91 L98,88.5" stroke="#430D01" stroke-width="3" stroke-linecap="round"/>
+  <path d="M154.4,91 L162,88.5" stroke="#430D01" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="115" cy="93" r="9.6" fill="#FFFFFF" fill-opacity="0.16" stroke="#430D01" stroke-width="3.2"/>
+  <circle cx="145" cy="93" r="9.6" fill="#FFFFFF" fill-opacity="0.16" stroke="#430D01" stroke-width="3.2"/>
+  <path d="M124.5,90.5 Q130,88.4 135.5,90.5" fill="none" stroke="#430D01" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="115" cy="94" r="3.9" fill="#430D01"/>
+  <circle cx="145" cy="94" r="3.9" fill="#430D01"/>
+  <circle cx="116.4" cy="92.4" r="1.4" fill="#FFFFFF"/>
+  <circle cx="146.4" cy="92.4" r="1.4" fill="#FFFFFF"/>
+
+  <!-- SMILE -->
+  <path d="M122 108 Q130 115 138 108" fill="none" stroke="#430D01" stroke-width="3.1" stroke-linecap="round"/>
+
+  <!-- RUBBER BAND level marker -->
+  <rect x="56" y="216" width="146" height="9" rx="4.5" fill="#E0A43B"/>
+  <rect x="56" y="216" width="146" height="3.6" rx="1.8" fill="#F4C75A"/>
+
+  <!-- glass highlights (softened) -->
+  <path d="M74 156 Q68 206 76 250" fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round" opacity="0.34"/>
+  <path d="M86 166 Q84 200 88 232" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.24"/>
+</svg>

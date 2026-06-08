@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../design-system/base.css">
+<style>
+  html,body{ margin:0; }
+  .thumb{ width:1200px; height:800px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(680px 460px at 50% 40%, rgba(255,210,74,.22), transparent 68%),
+      var(--canvas);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  /* decorative bubbles (deliberate, sparse) */
+  .b{ position:absolute; border-radius:50%; background:#FBE9C8; opacity:.55; }
+  .b1{ width:90px; height:90px; left:120px; top:120px; }
+  .b2{ width:54px; height:54px; left:230px; top:250px; opacity:.4; }
+  .b3{ width:120px; height:120px; right:110px; top:150px; opacity:.45; }
+  .b4{ width:60px; height:60px; right:230px; bottom:180px; opacity:.4; }
+  .spark{ position:absolute; color:#FDC74D; }
+  .s1{ left:300px; top:160px; } .s2{ right:300px; top:300px; } .s3{ right:180px; bottom:120px; }
+
+  .wm .sd-wordmark{ font-size:84px; }
+  .mascot{ width:300px; height:345px; margin:6px 0 2px; position:relative; z-index:2; }
+  .tag{ font-family:var(--f-wordmark); font-weight:700; font-size:30px; color:var(--ink); letter-spacing:.005em; margin-top:2px; }
+  .tag .am{ color:var(--accent-deep); }
+  .chip{ margin-top:22px; display:inline-flex; align-items:center; gap:12px; background:var(--surface);
+         border:1px solid var(--hairline); border-radius:var(--r-pill); padding:9px 18px; box-shadow:var(--sh-1);
+         font-family:var(--f-mono); font-size:15px; color:var(--ink-soft); }
+  .chip .zero{ color:var(--ok-green); font-weight:700; }
+  .chip .sep{ color:var(--hairline); }
+  .enemy{ position:absolute; bottom:34px; font-family:var(--f-ui); font-style:italic; font-size:15px; color:var(--ink-faint); }
+</style></head>
+<body>
+  <div class="thumb">
+    <span class="b b1"></span><span class="b b2"></span><span class="b b3"></span><span class="b b4"></span>
+    <svg class="spark s1" width="26" height="26" viewBox="0 0 24 24"><path d="M12 2l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="currentColor"/></svg>
+    <svg class="spark s2" width="18" height="18" viewBox="0 0 24 24"><path d="M12 2l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="currentColor"/></svg>
+    <svg class="spark s3" width="22" height="22" viewBox="0 0 24 24"><path d="M12 2l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="currentColor"/></svg>
+
+    <div class="wm"><span class="sd-wordmark">S<span class="ob">o<img src="../wordmark/boule.svg"></span>urdough</span></div>
+    <img class="mascot" src="../mascot/mascot-beaming.svg" alt="Sourdough starter mascot">
+    <div class="tag">Own your algorithm. On-device. <span class="am">0% rented.</span></div>
+    <div class="chip"><span>100% on-device</span><span class="sep">·</span><span>network calls out <span class="zero">0</span></span></div>
+
+    <div class="enemy">“For You” was never for you. Sourdough is.</div>
+  </div>
+</body></html>

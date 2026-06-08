@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --ink:#43210E; --amber:#FDC74D; --deep:#C2842A; --green:#3E9E54; --sank:#9A8C78; }
+  html,body { margin:0; }
+  body { width: 288px; background:#FBF4E3; color:var(--ink); font:13px system-ui,-apple-system,Segoe UI,sans-serif; }
+  .top { display:flex; align-items:center; justify-content:space-between; padding:15px 16px 8px; }
+  .wm { font:800 20px system-ui; display:flex; align-items:center; }
+  .wm .o { width:15px;height:15px;border-radius:50%;background:var(--amber);margin:0 1px;box-shadow:inset 0 0 0 2px var(--deep); }
+  .pill { font:700 11px system-ui; padding:5px 11px; border-radius:999px; background:#E8F3EA; color:var(--green); display:flex; align-items:center; gap:6px; }
+  .pill .dot { width:7px;height:7px;border-radius:50%;background:var(--green); }
+  .pill.off { background:#EFE7DA; color:var(--sank); }
+  .body { padding:4px 16px 16px; }
+  .row { display:flex; align-items:center; justify-content:space-between; padding:11px 0; border-top:1px solid #ECE0C6; }
+  .row .t { font-weight:800; } .row .h { font-size:11.5px; color:#7a6c56; margin-top:2px; }
+  .tog { width:46px;height:26px;border-radius:999px;background:#D8CAB0;border:none;cursor:pointer;position:relative;transition:background .2s; }
+  .tog.on { background:var(--amber); }
+  .tog i { position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s; }
+  .tog.on i { left:23px; }
+  .meter { height:9px;background:#EFE4CC;border-radius:5px;overflow:hidden;margin-top:8px; }
+  .meter i { display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--deep)); }
+  .mono { font:11.5px ui-monospace,Menlo,monospace;color:#6b5c46;display:flex;justify-content:space-between;margin-top:9px; }
+  .mono .z { color:var(--green);font-weight:700; }
+  .cta { display:block;margin-top:13px;text-align:center;background:var(--ink);color:#FFF6E2;text-decoration:none;font-weight:800;padding:10px;border-radius:999px; }
+  .tagline { font-size:11.5px;color:#7a6c56;text-align:center;margin-top:10px; }
+  .tagline b { color:var(--deep); }
+</style>
+</head>
+<body>
+  <div class="top">
+    <span class="wm">S<span class="o"></span>urdough</span>
+    <span class="pill" id="pill"><span class="dot"></span> on</span>
+  </div>
+  <div class="body">
+    <div class="row">
+      <div><div class="t">Re-rank my feed</div><div class="h" id="sub">Re-ranking Hacker News for you.</div></div>
+      <button class="tog on" id="tog"><i></i></button>
+    </div>
+    <div class="row" style="display:block">
+      <div style="display:flex;justify-content:space-between"><span class="t" id="sname">Everyday</span><span style="font-weight:800" id="rise">—</span></div>
+      <div class="meter"><i id="fill" style="width:0%"></i></div>
+      <div class="mono"><span>network calls out</span><span class="z">0</span></div>
+    </div>
+    <a class="cta" href="https://news.ycombinator.com/" target="_blank" id="open">Open Hacker News →</a>
+    <div class="tagline">Own your algorithm. On-device. <b>0% rented.</b></div>
+  </div>
+<script>
+  const KEY = 'sourdough.ext.v1'
+  const $ = (id) => document.getElementById(id)
+  function read(cb) {
+    try { chrome.storage.local.get(KEY, (r) => { let s = null; try { s = JSON.parse(r && r[KEY]) } catch {} cb(s) }) }
+    catch { cb(null) }
+  }
+  function paint(s) {
+    const on = s ? s.settings.on : true
+    const active = s ? (s.starters.find(x => x.id === s.activeId) || s.starters[0]) : null
+    $('tog').classList.toggle('on', on)
+    $('pill').className = 'pill' + (on ? '' : ' off'); $('pill').innerHTML = on ? '<span class="dot"></span> on' : 'paused'
+    $('sub').textContent = on ? 'Re-ranking Hacker News for you.' : 'Showing the feed as the site sends it.'
+    if (active) { $('sname').textContent = active.name; $('rise').textContent = Math.round(active.rise) + '%'; $('fill').style.width = active.rise + '%' }
+  }
+  read(paint)
+  $('tog').addEventListener('click', () => read((s) => {
+    if (!s) return
+    s.settings.on = !s.settings.on
+    if (!s.settings.on) s.view = 'original'; else s.view = 'sourdough'
+    try { chrome.storage.local.set({ [KEY]: JSON.stringify(s) }, () => paint(s)) } catch { paint(s) }
+  }))
+</script>
+</body>
+</html>

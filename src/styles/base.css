@@ -1,0 +1,135 @@
+/* ============================================================
+   SOURDOUGH — Component library (imported by every surface)
+   Depends on tokens.css. "sd-" namespace. Heavily rounded, hairline
+   borders, soft warm shadows, ONE amber accent, espresso ink.
+   ============================================================ */
+@import url('./tokens.css');
+
+*{ box-sizing:border-box; }
+html,body{ margin:0; }
+body{
+  font-family:var(--f-ui); color:var(--ink); background:var(--canvas);
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+.mono{ font-family:var(--f-mono); font-variant-numeric:tabular-nums; }
+.brandfont{ font-family:var(--f-wordmark); }
+
+/* ---------- Wordmark (reusable inline lockup) ---------- */
+.sd-wordmark{ font-family:var(--f-wordmark); font-weight:700; color:var(--ink);
+  line-height:1; display:inline-block; letter-spacing:.004em; white-space:nowrap; }
+.sd-wordmark .ob{ position:relative; color:transparent; display:inline-block; }
+.sd-wordmark .ob img{ position:absolute; left:50%; top:51%; transform:translate(-50%,-50%);
+  height:.9em; width:auto; }
+
+/* ---------- Buttons ---------- */
+.sd-btn{ font-family:var(--f-ui); font-weight:700; font-size:14px; color:var(--ink);
+  background:var(--surface); border:1.5px solid var(--line-strong,#D6C39E); border-radius:var(--r-pill);
+  padding:9px 18px; cursor:pointer; transition:transform var(--dur-fast) var(--ease-soft),
+  box-shadow var(--dur) var(--ease-soft), background var(--dur) var(--ease-soft); display:inline-flex;
+  align-items:center; gap:8px; box-shadow:var(--sh-1); }
+.sd-btn:hover{ transform:translateY(-1px); box-shadow:var(--sh-2); }
+.sd-btn:disabled{ opacity:.5; cursor:not-allowed; transform:none; box-shadow:var(--sh-1); }
+.sd-btn--primary{ background:var(--accent); border-color:var(--accent-deep); color:#4A2A07; }
+.sd-btn--primary:hover{ background:#FFD163; }
+.sd-btn--ghost{ background:transparent; box-shadow:none; border-color:var(--hairline); color:var(--ink-soft); }
+.sd-btn--sm{ font-size:12.5px; padding:6px 13px; }
+.sd-btn--danger{ background:transparent; color:var(--danger); border-color:#E6B9B2; box-shadow:none; }
+
+/* ---------- Status pill ---------- */
+.sd-pill{ display:inline-flex; align-items:center; gap:6px; font-family:var(--f-ui);
+  font-weight:700; font-size:11.5px; letter-spacing:.04em; text-transform:uppercase;
+  padding:4px 11px; border-radius:var(--r-pill); background:var(--panel-tan); color:var(--ink-soft); }
+.sd-pill--on{ background:var(--accent-press); color:#FFF3DC; }
+.sd-pill--ok{ background:var(--ok-green-tint); color:var(--ok-green); }
+.sd-dot{ width:7px; height:7px; border-radius:50%; background:var(--ok-green); display:inline-block;
+  box-shadow:0 0 0 3px rgba(62,158,84,.16); }
+
+/* ---------- Toggle switch ---------- */
+.sd-toggle{ width:42px; height:24px; border-radius:var(--r-pill); background:#D9CDB2;
+  position:relative; cursor:pointer; transition:background var(--dur) var(--ease-soft); flex:none;
+  border:none; padding:0; }
+.sd-toggle::after{ content:""; position:absolute; top:3px; left:3px; width:18px; height:18px;
+  border-radius:50%; background:#fff; box-shadow:var(--sh-1); transition:left var(--dur) var(--ease-soft); }
+.sd-toggle.on{ background:var(--accent); }
+.sd-toggle.on::after{ left:21px; }
+
+/* ---------- Cards ---------- */
+.sd-card{ background:var(--surface); border:1px solid var(--hairline-cool); border-radius:var(--r);
+  box-shadow:var(--sh-1); }
+.sd-card--cream{ background:var(--surface-cream); border-color:var(--hairline); }
+.sd-card--well{ background:var(--well); border:1px solid var(--hairline); box-shadow:none; }
+
+/* ---------- Fermentation meter (rise %) ---------- */
+.sd-meter{ height:10px; border-radius:var(--r-pill); background:var(--well);
+  box-shadow:inset 0 1px 2px rgba(67,33,14,.10); overflow:hidden; position:relative; }
+.sd-meter > i{ display:block; height:100%; border-radius:var(--r-pill);
+  background:linear-gradient(90deg,#F4C75A,var(--accent)); box-shadow:0 0 10px rgba(253,199,77,.5);
+  transition:width var(--dur) var(--ease-decel); }
+.sd-meter--tall{ height:14px; }
+
+/* ---------- Per-card "why" stamp ---------- */
+.sd-why{ display:inline-flex; align-items:center; gap:7px; font-family:var(--f-ui);
+  font-size:12.5px; font-weight:600; padding:4px 10px 4px 8px; border-radius:var(--r-pill); }
+.sd-why .g{ font-weight:800; font-size:12px; }
+.sd-why--rose{ background:var(--amber-tint); color:#8A5A12; }
+.sd-why--rose .g{ color:var(--accent-deep); }
+.sd-why--sank{ background:#EFEBE2; color:#73685A; }
+.sd-why--sank .g{ color:var(--sank); }
+
+/* ---------- SHAP-style contribution bar row ---------- */
+.sd-contrib{ display:grid; grid-template-columns:130px 1fr 56px; align-items:center;
+  gap:12px; font-size:13px; padding:7px 0; }
+.sd-contrib .lab{ color:var(--ink-soft); }
+.sd-contrib .track{ position:relative; height:16px; background:var(--well); border-radius:5px; }
+.sd-contrib .track .mid{ position:absolute; left:50%; top:-3px; bottom:-3px; width:1.5px;
+  background:var(--ink-faint); opacity:.5; }
+.sd-contrib .bar{ position:absolute; top:0; bottom:0; border-radius:5px;
+  transition:width var(--dur) var(--ease-decel); }
+.sd-contrib .bar.up{ left:50%; background:var(--accent); }
+.sd-contrib .bar.down{ right:50%; background:var(--sank); }
+.sd-contrib .val{ font-family:var(--f-mono); font-variant-numeric:tabular-nums;
+  text-align:right; color:var(--ink); font-size:12.5px; }
+.sd-contrib .val.up{ color:var(--ink); } .sd-contrib .val.down{ color:var(--ink); }
+
+/* ---------- Glass-box weight panel (weighted sum) ---------- */
+.sd-weights{ font-family:var(--f-mono); font-variant-numeric:tabular-nums; font-size:13px;
+  background:#2B2018; color:#F3E7CF; border-radius:var(--r); padding:16px 18px; line-height:1.85; }
+.sd-weights .k{ color:#C9B89B; } .sd-weights .op{ color:#8C7B62; }
+.sd-weights .w{ color:var(--accent); } .sd-weights .term{ color:#F3E7CF; }
+.sd-weights .rule{ border:none; border-top:1px solid #46382B; margin:8px 0; }
+.sd-weights .tot{ color:#fff; font-weight:700; }
+.sd-weights .chg{ background:rgba(253,199,77,.18); border-radius:4px; padding:0 4px; }
+
+/* ---------- Chips (taste rules / tags) ---------- */
+.sd-chip{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600;
+  padding:5px 11px; border-radius:var(--r-pill); background:var(--panel-tan); color:var(--ink-soft);
+  border:1px solid var(--hairline); }
+.sd-chip--active{ background:var(--amber-tint); color:#8A5A12; border-color:#EAC987; }
+.sd-chip--sank{ background:#EFEBE2; color:#6B6052; border-color:#D8D0C2; }
+.sd-chip .x{ color:var(--ink-faint); font-weight:700; cursor:pointer; }
+
+/* ---------- Risen glow / sunk dim utilities ---------- */
+.glow{ box-shadow:var(--glow); }
+.glow-soft{ box-shadow:var(--glow-soft); }
+.sunk{ opacity:var(--sunk-fade); filter:saturate(.7); }
+
+/* ---------- Chat (conversational steer) ---------- */
+.sd-bubble{ max-width:78%; padding:11px 14px; border-radius:16px; font-size:13.5px; line-height:1.5; }
+.sd-bubble--user{ background:var(--accent-press); color:#FFF3DC; margin-left:auto; border-bottom-right-radius:5px; }
+.sd-bubble--starter{ background:var(--surface-cream); color:var(--ink); border:1px solid var(--hairline);
+  border-bottom-left-radius:5px; }
+
+/* ---------- Privacy pictogram row ---------- */
+.sd-proof{ display:flex; gap:18px; align-items:center; }
+.sd-proof .it{ display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--ink-soft); }
+.sd-proof .it svg{ width:20px; height:20px; }
+
+/* ---------- Focus visibility (a11y) ---------- */
+:focus-visible{ outline:2.5px solid var(--accent-deep); outline-offset:2px; border-radius:4px; }
+
+/* ---------- Section label ---------- */
+.sd-eyebrow{ font-family:var(--f-mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-faint); }
+.sd-h{ font-family:var(--f-wordmark); font-weight:700; color:var(--ink); }
+.sd-sub{ color:var(--ink-soft); }
+.hr{ border:none; border-top:1px solid var(--hairline); }

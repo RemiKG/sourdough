@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Sourdough small icon">
+  <!-- Simplified favicon/toolbar master for 16-32px: bolder strokes, fewer elements, distinct lens holes. -->
+  <defs><clipPath id="icoSInside"><path d="M30,52 Q30,44 38,44 H90 Q98,44 98,52 V96 Q98,108 86,108 H42 Q30,108 30,96 Z"/></clipPath></defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="#FFF8E8" stroke="#EBD9B4" stroke-width="2"/>
+
+  <!-- jar body (bold) -->
+  <path d="M32,46 V52 Q32,58 28,62 Q24,66 24,76 V98 Q24,110 38,110 H90 Q104,110 104,98 V76 Q104,66 100,62 Q96,58 96,52 V46 Z"
+        fill="#E9F0EA" stroke="#430D01" stroke-width="6" stroke-linejoin="round"/>
+  <g clip-path="url(#icoSInside)"><rect x="24" y="52" width="80" height="60" fill="#ECDFC0"/></g>
+
+  <!-- mouth rim -->
+  <ellipse cx="64" cy="46" rx="32" ry="6" fill="#D7E2D8" stroke="#430D01" stroke-width="5"/>
+
+  <!-- rising dome (flat) -->
+  <path d="M34,46 Q36,16 64,14 Q92,16 94,46 Q80,52 64,50 Q48,52 34,46 Z" fill="#ECDFC0"/>
+
+  <!-- bold glasses with distinct bridge gap -->
+  <circle cx="51" cy="33" r="10" fill="#FFF8E8" stroke="#430D01" stroke-width="5"/>
+  <circle cx="77" cy="33" r="10" fill="#FFF8E8" stroke="#430D01" stroke-width="5"/>
+  <path d="M61.5,31 Q64,28.5 66.5,31" fill="none" stroke="#430D01" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="51" cy="34" r="4" fill="#430D01"/>
+  <circle cx="77" cy="34" r="4" fill="#430D01"/>
+  <!-- smile -->
+  <path d="M56 43 Q64 49 72 43" fill="none" stroke="#430D01" stroke-width="4.4" stroke-linecap="round"/>
+
+  <!-- amber band (the 16px signature) -->
+  <rect x="22" y="84" width="84" height="10" rx="5" fill="#E0A43B"/>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Sourdough app icon">
+  <!-- Extension/store icon: bold simplified jar that holds at 16px (silhouette + amber band + dome). -->
+  <defs>
+    <clipPath id="icoInside"><path d="M30,52 Q30,44 38,44 H90 Q98,44 98,52 V96 Q98,108 86,108 H42 Q30,108 30,96 Z"/></clipPath>
+  </defs>
+  <!-- soft cream badge -->
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="#FFF8E8" stroke="#EBD9B4" stroke-width="2"/>
+
+  <!-- jar body -->
+  <path d="M32,46 V52 Q32,58 28,62 Q24,66 24,76 V98 Q24,110 38,110 H90 Q104,110 104,98 V76 Q104,66 100,62 Q96,58 96,52 V46 Z"
+        fill="#E9F0EA" stroke="#430D01" stroke-width="5" stroke-linejoin="round"/>
+  <!-- dough fill -->
+  <g clip-path="url(#icoInside)">
+    <rect x="24" y="52" width="80" height="60" fill="#ECDFC0"/>
+    <path d="M80,52 C74,72 78,96 78,112 H110 V52 Z" fill="#D8C49A"/>
+  </g>
+
+  <!-- mouth rim -->
+  <ellipse cx="64" cy="46" rx="32" ry="6" fill="#D7E2D8" stroke="#430D01" stroke-width="4.4"/>
+
+  <!-- rising dome -->
+  <path d="M34,46 Q36,16 64,14 Q92,16 94,46 Q80,52 64,50 Q48,52 34,46 Z" fill="#ECDFC0"/>
+  <path d="M64,14 Q92,16 94,46 Q80,52 64,50 Q72,40 64,36 Z" fill="#D8C49A"/>
+  <!-- froth -->
+  <circle cx="50" cy="22" r="4" fill="#F6EDD6"/>
+  <circle cx="76" cy="20" r="3.4" fill="#F6EDD6"/>
+  <circle cx="64" cy="15" r="3.4" fill="#FFF8E8"/>
+
+  <!-- glasses + face (bonus detail at larger sizes) -->
+  <circle cx="53" cy="34" r="8.4" fill="#FFFFFF" fill-opacity="0.18" stroke="#430D01" stroke-width="3.4"/>
+  <circle cx="75" cy="34" r="8.4" fill="#FFFFFF" fill-opacity="0.18" stroke="#430D01" stroke-width="3.4"/>
+  <path d="M60,32 Q64,30 68,32" fill="none" stroke="#430D01" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="53" cy="35" r="3.3" fill="#430D01"/>
+  <circle cx="75" cy="35" r="3.3" fill="#430D01"/>
+  <path d="M57 42 Q64 47 71 42" fill="none" stroke="#430D01" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- amber rubber band (the 16px-legible signature) -->
+  <rect x="22" y="84" width="84" height="8.5" rx="4.25" fill="#E0A43B"/>
+  <rect x="22" y="84" width="84" height="3.4" rx="1.7" fill="#F4C75A"/>
+</svg>

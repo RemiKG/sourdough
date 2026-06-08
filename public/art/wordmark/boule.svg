@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" role="img" aria-label="amber scored boule">
+  <!-- Wordmark glyph: amber artisan boule, diagonal baker's scoring spanning the loaf. Flat, geometric, intentional. -->
+  <defs>
+    <clipPath id="bouleClip"><circle cx="50" cy="52" r="36"/></clipPath>
+  </defs>
+  <circle cx="50" cy="52" r="36" fill="#FDC74D" stroke="#C2842A" stroke-width="2.6"/>
+  <g clip-path="url(#bouleClip)">
+    <path d="M30 60 Q56 50 92 72 V100 H8 Z" fill="#EBAE34"/>
+    <!-- three parallel diagonal scores, centred across the loaf (reads as bread, never a face) -->
+    <path d="M28 58 Q40 48 56 40" fill="none" stroke="#9A6A1E" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M38 66 Q52 55 70 47" fill="none" stroke="#9A6A1E" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M50 72 Q64 62 78 56" fill="none" stroke="#9A6A1E" stroke-width="3.0" stroke-linecap="round" opacity="0.9"/>
+    <!-- lifted ear tick on the top score -->
+    <path d="M56 40 l5 -2.4" fill="none" stroke="#9A6A1E" stroke-width="3.0" stroke-linecap="round"/>
+  </g>
+  <!-- flat, hard-edged shine sliver (no plastic sheen) -->
+  <path d="M27 40 Q33 33 43 31" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.32" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../design-system/base.css">
+<style>
+  html,body{ margin:0; }
+  .cover{ width:1500px; height:900px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(700px 520px at 32% 46%, rgba(255,210,74,.20), transparent 66%),
+      var(--canvas);
+    display:grid; grid-template-columns:1.05fr 1fr; align-items:center; }
+  .b{ position:absolute; border-radius:50%; background:#FBE9C8; opacity:.5; }
+  .b1{ width:120px;height:120px; left:90px; top:120px; } .b2{ width:60px;height:60px; left:240px; top:300px; opacity:.4; }
+  .left{ padding:0 40px 0 96px; }
+  .left .sd-wordmark{ font-size:78px; }
+  .row1{ display:flex; align-items:center; gap:26px; margin:14px 0 8px; }
+  .mascot{ width:210px; height:242px; flex:none; }
+  .tag{ font-family:var(--f-wordmark); font-weight:700; font-size:30px; color:var(--ink); line-height:1.25; }
+  .tag .am{ color:var(--accent-deep); }
+  .enemy{ font-family:var(--f-ui); font-style:italic; font-size:17px; color:var(--ink-faint); margin-top:14px; }
+  .chip{ margin-top:18px; display:inline-flex; align-items:center; gap:12px; background:var(--surface);
+         border:1px solid var(--hairline); border-radius:var(--r-pill); padding:10px 18px; box-shadow:var(--sh-1);
+         font-family:var(--f-mono); font-size:15px; color:var(--ink-soft); }
+  .chip .zero{ color:var(--ok-green); font-weight:700; }
+
+  /* right: feed re-rank mock */
+  .right{ padding:0 96px 0 30px; }
+  .feedcard{ background:var(--surface); border:1px solid var(--hairline-cool); border-radius:var(--r-lg); box-shadow:var(--sh-2); padding:18px 18px 16px; }
+  .feedcard .ft{ font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:12px; display:flex; justify-content:space-between; }
+  .mrow{ display:flex; gap:11px; align-items:center; padding:11px 12px; border-radius:12px; margin-bottom:7px; position:relative; }
+  .mrow .rk{ font-family:var(--f-mono); font-weight:700; font-size:13px; color:var(--ink-faint); width:18px; }
+  .mrow .ti{ font-size:13.5px; color:var(--ink); font-weight:600; line-height:1.25; }
+  .mrow .ar{ position:absolute; right:12px; font-family:var(--f-mono); font-size:12.5px; font-weight:700; color:var(--ink); }
+  .mrow .ar .g{ font-size:11px; }
+  .risen{ background:#FFFBF0; } .risen .ar .g{ color:var(--accent-deep); }
+  .risen::before{ content:""; position:absolute; left:0; top:9px; bottom:9px; width:3px; border-radius:3px; background:var(--accent); }
+  .dim .ti,.dim .rk{ opacity:.5; } .dim .ar{ color:var(--sank); } .dim .ar .g{ color:var(--sank); }
+  .cap{ font-size:12.5px; color:var(--ink-soft); margin-top:10px; text-align:center; }
+</style></head>
+<body>
+  <div class="cover">
+    <span class="b b1"></span><span class="b b2"></span>
+    <div class="left">
+      <span class="sd-wordmark">S<span class="ob">o<img src="../wordmark/boule.svg"></span>urdough</span>
+      <div class="row1">
+        <img class="mascot" src="../mascot/mascot-beaming.svg" alt="">
+        <div class="tag">Own your algorithm.<br>On-device. <span class="am">0% rented.</span></div>
+      </div>
+      <div class="enemy">“For You” was never for you. Sourdough is.</div>
+      <div class="chip"><span>re-ranks your feed locally</span><span style="color:var(--hairline)">·</span><span>network calls out <span class="zero">0</span></span></div>
+    </div>
+
+    <div class="right">
+      <div class="feedcard">
+        <div class="ft"><span>your feed · re-ranked</span><span style="color:var(--ink)">rise 73%</span></div>
+        <div class="mrow risen"><span class="rk">1</span><span class="ti">Show HN: a sourdough hydration calculator in Rust</span><span class="ar">+21 <span class="g">▲</span></span></div>
+        <div class="mrow risen"><span class="rk">2</span><span class="ti">The quiet joy of a personal wiki, 10 years on</span><span class="ar">+17 <span class="g">▲</span></span></div>
+        <div class="mrow risen"><span class="rk">3</span><span class="ti">How sourdough fermentation actually works</span><span class="ar">+14 <span class="g">▲</span></span></div>
+        <div class="mrow"><span class="rk">4</span><span class="ti">Postgres full-text search is underrated</span></div>
+        <div class="mrow dim"><span class="rk">5</span><span class="ti">Your morning routine is destroying your brain</span><span class="ar">−23 <span class="g">▼</span></span></div>
+        <div class="cap">what you linger on rises · the rage-bait sinks · it tells you why</div>
+      </div>
+    </div>
+  </div>
+</body></html>

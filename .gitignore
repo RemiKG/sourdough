@@ -1,0 +1,18 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ext/
+
+# Logs
+*.log
+
+# Dev-only QA / demo tooling & captures
+_qa/
+qa/
+
+# Exported starter files
+*.dough
+
+# OS
+.DS_Store
+Thumbs.db

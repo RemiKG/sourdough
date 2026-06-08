@@ -1,0 +1,87 @@
+/* ============================================================
+   SOURDOUGH — Design Tokens (single source of truth)
+   Derived from research-brief.md. "Cute exterior, serious engine."
+   Two layers: cozy warm-cream hero  +  clean white functional cards.
+   ONE deep espresso ink · ONE golden-amber accent · ONE functional green.
+   ============================================================ */
+@import url('./fonts.css');
+
+:root{
+  /* — Surfaces — */
+  --canvas:        #F5ECD6;  /* cozy / hero / ambient warm cream */
+  --app-bg:        #F4EFE4;  /* functional pages (settings) */
+  --surface-cream: #FFF8E8;  /* mascot body, warm cozy fills, callouts */
+  --surface:       #FFFFFF;  /* functional UI cards ONLY */
+  --panel-tan:     #EFE7D8;  /* recessed hint panels, footers */
+  --well:          #F0E7D2;  /* sunk wells / meter tracks on cream */
+
+  /* — Ink (bread-crust espresso) — */
+  --ink:        #43210E;
+  --ink-soft:   #6E5942;
+  --ink-faint:  #A4906C;
+  --outline:    #430D01;     /* mascot + cozy outlines — NEVER pure black */
+
+  /* — THE one accent: golden sourdough-amber — */
+  --accent:       #FDC74D;   /* meter fill, glyph, CTA fills, "rose" */
+  --accent-deep:  #C2842A;   /* amber borders/emphasis, visible on cream */
+  --accent-press: #80643E;   /* filled "ON" pill / pressed */
+  --glow-gold:    #FFD24A;   /* risen halo (animate opacity only) */
+  --amber-tint:   #FBEFCF;   /* wash behind active rule / risen card */
+
+  /* — Rose / Sank grammar (brand, not red/green) — */
+  --rose:  #E0A43B;          /* deeper amber for "rose" bars/arrows on white */
+  --sank:  #9A8C78;          /* muted taupe for "sank" / negative contribution */
+
+  /* — Functional green (ONLY: network:0 / fresh / passing) — */
+  --ok-green:      #3E9E54;
+  --ok-green-tint: #E5EFE2;
+
+  /* — Mascot-only warmth (never in chrome) — */
+  --blush:       #FFB6AF;
+  --dough:       #ECDFC0;
+  --dough-shade: #D8C49A;
+  --dough-light: #F6EDD6;
+  --glass:       #E9F0EA;
+  --glass-shade: #DCE6DD;
+
+  /* — Hairlines — */
+  --hairline:      #E4D7BC;  /* cozy dividers */
+  --hairline-cool: #E7E4DC;  /* functional-card dividers */
+
+  /* — Destructive ONLY — */
+  --danger: #C0392B;
+
+  /* — De-emphasis for sunk cards — */
+  --sunk-fade: .5;
+
+  /* — Radii (heavily rounded) — */
+  --r-xs: 6px; --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-xl: 28px; --r-pill: 999px;
+
+  /* — Soft warm shadows (low, never harsh) — */
+  --sh-1: 0 1px 2px rgba(67,33,14,.06), 0 2px 8px rgba(67,33,14,.05);
+  --sh-2: 0 6px 20px rgba(67,33,14,.09);
+  --sh-pop: 0 12px 36px rgba(67,33,14,.16);
+  --glow:  0 0 0 1.5px rgba(253,199,77,.6), 0 8px 26px rgba(255,210,74,.5);
+  --glow-soft: 0 0 0 1px rgba(253,199,77,.4), 0 6px 18px rgba(255,210,74,.32);
+
+  /* — Type — */
+  --f-wordmark: 'Quicksand', system-ui, sans-serif;       /* brand display */
+  --f-brand:    'Quicksand', system-ui, sans-serif;       /* section heads */
+  --f-ui:       'Nunito', system-ui, -apple-system, sans-serif; /* body / feed */
+  --f-mono:     'JetBrains Mono', ui-monospace, monospace; /* live data */
+
+  /* — Motion (FLIP "rising dough" spec) — */
+  --dur-fast: 140ms;
+  --dur:      240ms;
+  --dur-flip: 360ms;                              /* per-row reorder, never >400 */
+  --dur-roll: 300ms;                              /* digit-roll on weight change */
+  --ease-soft: cubic-bezier(.4,0,.2,1);
+  --ease-decel: cubic-bezier(.05,.7,.1,1);        /* M3 emphasized-decelerate */
+}
+
+*{ font-variant-numeric: normal; }
+.mono, [data-mono]{ font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce){
+  :root{ --dur-fast:0ms; --dur:0ms; --dur-flip:0ms; --dur-roll:0ms; }
+}
